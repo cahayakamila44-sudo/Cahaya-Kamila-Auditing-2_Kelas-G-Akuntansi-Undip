@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomi Interaktif Dinamis: Rig Audit Piutang Usaha - Arens Ch. 16</title>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --card-bg: #12171f;
+      --panel-elevated: #18202c;
+      --border: #2a3441;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-warning: #f59e0b;
+      --accent-danger: #ef4444;
+      --accent-success: #10b981;
+      --accent-purple: #a855f7;
+      --text: #cbd5e1;
+      --text-bright: #f8fafc;
+      --text-muted: #64748b;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Plate Card Frame */
+    .plate-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plate-header {
+      padding: 12px 20px;
+      background: #070a0f;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.6px;
+    }
+
+    .plate-header .spec { color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-btn {
+      background: #1e293b;
+      color: var(--text-bright);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-btn:hover { border-color: var(--accent); background: #263349; }
+    .toggle-btn.active { background: var(--accent); color: #05080c; font-weight: bold; border-color: var(--accent); }
+
+    /* Stage Viewport & Floating Inspector */
+    .viewport {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #192331 0%, #090d13 85%);
+      height: 520px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Subtle Blueprint Grid Overlay */
+    .viewport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    svg#iso-rig {
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Floating Anatomy Inspector HUD */
+    .anatomy-hud {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 310px;
+      background: rgba(13, 18, 26, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px;
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      transition: border-color 0.3s ease;
+    }
+
+    .hud-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .hud-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+    }
+
+    .hud-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .hud-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #080b10;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #1e293b;
+      color: var(--accent-warning);
+    }
+
+    /* Floating Materiality Gauge HUD */
+    .materiality-hud {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 240px;
+      background: rgba(13, 18, 26, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      z-index: 10;
+      font-family: var(--font-mono);
+    }
+
+    .mat-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .mat-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-success);
+      transition: width 0.5s ease, background 0.3s ease;
+    }
+
+    /* Interactive SVG Elements Styling */
+    .part-interactive {
+      cursor: pointer;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .part-interactive:hover {
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75));
+    }
+
+    .callout-group {
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .callout-hidden {
+      opacity: 0;
+    }
+
+    /* Data Flow Animation */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .energy-pipe {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1s linear infinite;
+    }
+
+    /* Telemetry Footer */
+    .plate-footer {
+      padding: 12px 20px;
+      background: #070a0f;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Dashboard Grid */
+    .grid-panels {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-panels { grid-template-columns: 1fr; }
+      .anatomy-hud { width: 250px; }
+      .materiality-hud { display: none; }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel h3 {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Interactive Button Matrix */
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    button.control-btn {
+      background: var(--panel-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    button.control-btn span.sub {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    button.control-btn:hover {
+      background: #222d3d;
+      border-color: var(--accent);
+      color: var(--text-bright);
+    }
+
+    button.control-btn.completed {
+      border-color: var(--accent-success);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    button.control-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(2, 132, 199, 0.45);
+    }
+    button.control-btn.active span.sub { color: #e0f2fe; }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+    .stat-row .label { color: var(--text-muted); }
+    .stat-row .val { font-family: var(--font-mono); color: var(--text-bright); font-weight: 500; }
+
+    /* Tabs for Right Panel (Ledger vs AJE Breakdown) */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #090d13;
+      font-weight: bold;
+      border-color: var(--accent);
+    }
+
+    .audit-log {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      background: #080b10;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      height: 145px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+
+    .aje-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      height: 270px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .aje-item {
+      background: #0a0e14;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.55;
+      transition: all 0.3s ease;
+    }
+    .aje-item.booked {
+      opacity: 1;
+      border-left-color: var(--accent-success);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .aje-item .aje-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-bright);
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Main Interactive Rig Plate -->
+  <div class="plate-card">
+    <div class="plate-header">
+      <div class="spec">
+        <span class="pulse-dot"></span>
+        <span>FIG 16-A1 : ANATOMI RIG AUDIT PIUTANG USAHA (ARENS CH. 16)</span>
+      </div>
+      <div class="header-controls">
+        <button class="toggle-btn active" id="btn-labels" onclick="toggleCallouts()">LABEL ANATOMI: ON</button>
+        <button class="toggle-btn" id="btn-exploded" onclick="toggleExploded()">EXPLODED VIEW: OFF</button>
+        <button class="toggle-btn" id="btn-xray" onclick="toggleXray()">X-RAY MODE: OFF</button>
+      </div>
+      <span class="status" id="machine-status" style="color: var(--accent-warning);">STATUS: STANDBY (UNADJUSTED)</span>
+    </div>
+
+    <!-- Interactive Isometric Viewport -->
+    <div class="viewport" id="viewport">
+      <!-- Floating Anatomy Inspector HUD -->
+      <div class="anatomy-hud" id="anatomy-hud">
+        <div class="hud-tag" id="hud-tag">KOMPONEN #00 // OVERVIEW</div>
+        <div class="hud-title" id="hud-title">Rig Pengujian Substantif Piutang</div>
+        <div class="hud-desc" id="hud-desc">Arahkan kursor atau klik pada komponen mesin isometrik untuk menginspeksi fungsi audit, asersi manajemen, serta mekanisme kalibrasi saldo PT Triputra Mega Distribusi.</div>
+        <div class="hud-meta" id="hud-meta">ASERSI UTAMA: Existence, Valuation, Cutoff, Rights</div>
+      </div>
+
+      <!-- Floating Materiality Benchmark HUD -->
+      <div class="materiality-hud">
+        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted);">
+          <span>BENCHMARK PM</span>
+          <span>Rp 250.000.000</span>
+        </div>
+        <div class="mat-bar-bg">
+          <div class="mat-bar-fill" id="mat-bar"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:10px;">
+          <span style="color:var(--text-muted);">TEMUAN SALAH SAJI:</span>
+          <span id="mat-ratio" style="color:var(--accent-success); font-weight:bold;">0.0x PM</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 960 500" id="iso-rig">
+        <defs>
+          <!-- Metallic & Neon Gradients -->
+          <linearGradient id="metal-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="metal-left" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#263142"/>
+            <stop offset="100%" stop-color="#111827"/>
+          </linearGradient>
+          <linearGradient id="metal-right" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1a222f"/>
+            <stop offset="100%" stop-color="#090d16"/>
+          </linearGradient>
+          <linearGradient id="rail-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="50%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- LAYER 1: BASEPLATE & CONTROL FRAMEWORK -->
+        <g id="layer-base" class="part-interactive" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);"
+           onmouseenter="inspectPart('base')" onclick="inspectPart('base')">
+          <!-- Hydraulic Dampers -->
+          <ellipse cx="260" cy="405" rx="38" ry="18" fill="#06090e" stroke="#1e293b" stroke-width="1"/>
+          <ellipse cx="700" cy="405" rx="38" ry="18" fill="#06090e" stroke="#1e293b" stroke-width="1"/>
+          <ellipse cx="480" cy="450" rx="42" ry="20" fill="#06090e" stroke="#1e293b" stroke-width="1"/>
+          <ellipse cx="480" cy="220" rx="38" ry="18" fill="#06090e" stroke="#1e293b" stroke-width="1"/>
+
+          <!-- Isometric Master Slab -->
+          <polygon points="180,320 480,450 480,472 180,342" fill="url(#metal-left)" stroke="#334155" stroke-width="1"/>
+          <polygon points="480,450 780,320 780,342 480,472" fill="url(#metal-right)" stroke="#334155" stroke-width="1"/>
+          <polygon id="base-top-plate" points="480,190 780,320 480,450 180,320" fill="url(#metal-top)" stroke="#475569" stroke-width="1.5"/>
+
+          <!-- Inner Precision Testing Bed -->
+          <polygon points="480,212 742,325 480,432 218,325" fill="#131a24" stroke="#283548" stroke-width="1.2"/>
+
+          <!-- Telemetry Conduit Channels (Animated Flow) -->
+          <polyline points="325,330 480,395 635,330" fill="none" stroke="#1e293b" stroke-width="4"/>
+          <polyline id="conduit-flow" points="325,330 480,395 635,330" fill="none" stroke="#38bdf8" stroke-width="2" class="energy-pipe"/>
+          <line x1="480" y1="395" x2="480" y2="230" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+
+          <!-- Calibration Scale Marks -->
+          <line x1="275" y1="290" x2="305" y2="303" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="335" y1="316" x2="365" y2="329" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="395" y1="342" x2="425" y2="355" stroke="#64748b" stroke-width="1.5"/>
+          <text x="235" y="346" fill="#38bdf8" font-family="monospace" font-size="9.5" font-weight="bold" transform="rotate(23.5 235 346)">SA 505 / ARENS CH-16 TEST BED</text>
+        </g>
+
+        <!-- LAYER 2: SPECIMEN CHAMBERS ON BED -->
+        <g id="layer-specimens" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+          <!-- Chamber 1: Cutoff Stage (Left) -->
+          <g id="specimen-cutoff" transform="translate(325, 330)" class="part-interactive"
+             onmouseenter="inspectPart('cutoff')" onclick="runCalibration('cutoff')">
+            <polygon points="0,-18 42,4 0,26 -42,4" fill="#18202c" stroke="#f59e0b" stroke-width="1.8"/>
+            <polygon points="-42,4 0,26 0,34 -42,12" fill="#92400e" opacity="0.6"/>
+            <polygon points="42,4 0,26 0,34 42,12" fill="#78350f" opacity="0.6"/>
+            <circle cx="0" cy="-2" r="4" fill="#f59e0b" id="led-cutoff"/>
+            <text x="0" y="13" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="bold">01. CUTOFF</text>
+          </g>
+
+          <!-- Chamber 2: Confirmation Matrix (Center) -->
+          <g id="specimen-confirm" transform="translate(480, 395)" class="part-interactive"
+             onmouseenter="inspectPart('confirm')" onclick="runCalibration('confirm')">
+            <polygon points="0,-18 42,4 0,26 -42,4" fill="#18202c" stroke="#38bdf8" stroke-width="1.8"/>
+            <polygon points="-42,4 0,26 0,34 -42,12" fill="#075985" opacity="0.6"/>
+            <polygon points="42,4 0,26 0,34 42,12" fill="#0c4a6e" opacity="0.6"/>
+            <circle cx="0" cy="-2" r="4" fill="#38bdf8" id="led-confirm"/>
+            <text x="0" y="13" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9" font-weight="bold">02. SA 505</text>
+          </g>
+
+          <!-- Chamber 3: Bad Debt Allowance Reserves (Right) -->
+          <g id="specimen-reserve" transform="translate(635, 330)" class="part-interactive"
+             onmouseenter="inspectPart('reserve')" onclick="runCalibration('reserve')">
+            <polygon points="0,-18 42,4 0,26 -42,4" fill="#18202c" stroke="#ef4444" stroke-width="1.8"/>
+            <polygon points="-42,4 0,26 0,34 -42,12" fill="#991b1b" opacity="0.6"/>
+            <polygon points="42,4 0,26 0,34 42,12" fill="#7f1d1d" opacity="0.6"/>
+            <circle cx="0" cy="-2" r="4" fill="#ef4444" id="led-reserve"/>
+            <text x="0" y="13" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9" font-weight="bold">03. ECL/ALLOW</text>
+          </g>
+
+          <!-- Chamber 4: Reclassification Valve (Rear-Right Node) -->
+          <g id="specimen-reclass" transform="translate(560, 265)" class="part-interactive"
+             onmouseenter="inspectPart('reclass')" onclick="runCalibration('reclass')">
+            <polygon points="0,-14 34,3 0,20 -34,3" fill="#18202c" stroke="#a855f7" stroke-width="1.8"/>
+            <polygon points="-34,3 0,20 0,27 -34,10" fill="#6b21a8" opacity="0.6"/>
+            <polygon points="34,3 0,20 0,27 34,10" fill="#581c87" opacity="0.6"/>
+            <circle cx="0" cy="-2" r="3.5" fill="#a855f7" id="led-reclass"/>
+            <text x="0" y="11" text-anchor="middle" fill="#d8b4fe" font-family="monospace" font-size="8.5" font-weight="bold">04. RECLASS</text>
+          </g>
+        </g>
+
+        <!-- LAYER 3: GANTRY STRUCTURE & TRANSVERSE RAILS -->
+        <g id="layer-structure" class="part-interactive" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);"
+           onmouseenter="inspectPart('gantry')" onclick="inspectPart('gantry')">
+          <!-- Left Support Pylon -->
+          <polygon points="280,175 302,164 302,275 280,286" fill="url(#metal-left)" stroke="#475569" stroke-width="1"/>
+          <polygon points="302,164 324,175 324,286 302,275" fill="url(#metal-right)" stroke="#475569" stroke-width="1"/>
+          <polygon points="280,175 302,164 324,175 302,186" fill="#64748b"/>
+
+          <!-- Right Support Pylon -->
+          <polygon points="636,175 658,164 658,275 636,286" fill="url(#metal-left)" stroke="#475569" stroke-width="1"/>
+          <polygon points="658,164 680,175 680,286 658,275" fill="url(#metal-right)" stroke="#475569" stroke-width="1"/>
+          <polygon points="636,175 658,164 680,175 658,186" fill="#64748b"/>
+
+          <!-- Transverse Guide Rails -->
+          <line x1="302" y1="176" x2="658" y2="176" stroke="url(#rail-grad)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="302" y1="193" x2="658" y2="193" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- LAYER 4: SLIDING CARRIAGE & AUDIT PLUNGER ACTUATOR -->
+        <g id="layer-mechanism" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+          <g id="gantry-carriage" transform="translate(0, 0)" class="part-interactive"
+             style="transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);"
+             onmouseenter="inspectPart('plunger')" onclick="inspectPart('plunger')">
+            <!-- Carriage Block -->
+            <polygon points="456,158 504,158 504,204 456,204" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="466" y="166" width="28" height="10" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+            <circle cx="480" cy="171" r="2.5" fill="#10b981"/>
+
+            <!-- Vertical Piston Shaft -->
+            <line id="plunger-shaft" x1="480" y1="204" x2="480" y2="288" stroke="#e2e8f0" stroke-width="5.5" stroke-linecap="round"/>
+
+            <!-- Calibration Coil Spring -->
+            <path d="M472,216 Q488,222 472,228 Q488,234 472,240 Q488,246 472,252 Q488,258 472,264"
+                  fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Laser Probing Tip -->
+            <polygon id="sensor-head" points="466,288 494,288 480,312" fill="#ef4444" filter="url(#neon-glow)"/>
+            <line id="laser-beam" x1="480" y1="312" x2="480" y2="335" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2" opacity="0.85"/>
+          </g>
+        </g>
+
+        <!-- LAYER 5: PRECISION NRV DIAL GAUGE -->
+        <g id="layer-dial" transform="translate(480, 92)" class="part-interactive"
+           style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);"
+           onmouseenter="inspectPart('dial')" onclick="inspectPart('dial')">
+          <!-- Connecting Pedestal -->
+          <rect x="-8" y="58" width="16" height="25" fill="#334155" stroke="#475569"/>
+          <!-- Outer Bezel -->
+          <circle cx="0" cy="0" r="66" fill="#0f172a" stroke="#334155" stroke-width="4.5"/>
+          <circle cx="0" cy="0" r="57" fill="#070a0f" stroke="#475569" stroke-width="1.2"/>
+
+          <!-- Gauge Scale Arc -->
+          <path d="M -42 22 A 47 47 0 1 1 42 22" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M -42 22 A 47 47 0 0 1 -15 -44" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 15 -44 A 47 47 0 0 1 42 22" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Dial Ticks -->
+          <line x1="0" y1="-52" x2="0" y2="-43" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="41" y1="-26" x2="34" y2="-21" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="52" y1="0" x2="43" y2="0" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="-41" y1="-26" x2="-34" y2="-21" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="-52" y1="0" x2="-43" y2="0" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- Readout Text -->
+          <text x="0" y="-18" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8" letter-spacing="0.5">NET REALIZABLE VAL</text>
+          <rect x="-42" y="14" width="84" height="18" rx="3" fill="#0f172a" stroke="#1e293b"/>
+          <text id="dial-readout" x="0" y="26" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="11">Rp 2.736 B</text>
+
+          <!-- Animated Needle -->
+          <line id="gauge-needle" x1="0" y1="6" x2="0" y2="-46" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"
+                transform="rotate(48)" style="transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);"/>
+          <circle cx="0" cy="6" r="5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
+        </g>
+
+        <!-- ANATOMY CALLOUT LINES & TAGS (Toggleable) -->
+        <g id="anatomy-callouts" class="callout-group">
+          <!-- Callout 1: Dial Gauge -->
+          <polyline points="546,85 595,55 715,55" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="546" cy="85" r="2.5" fill="#38bdf8"/>
+          <text x="600" y="50" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="bold">[A] DIAL VALUASI NRV</text>
+
+          <!-- Callout 2: Gantry & Plunger -->
+          <polyline points="456,175 390,130 230,130" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="456" cy="175" r="2.5" fill="#f59e0b"/>
+          <text x="230" y="125" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="bold">[B] PROBE SUBSTANTIF</text>
+
+          <!-- Callout 3: Cutoff Chamber -->
+          <polyline points="283,334 210,365 110,365" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="283" cy="334" r="2.5" fill="#f59e0b"/>
+          <text x="110" y="360" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="bold">[C] KAMAR CUTOFF</text>
+
+          <!-- Callout 4: Allowance Chamber -->
+          <polyline points="677,334 750,365 860,365" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="677" cy="334" r="2.5" fill="#ef4444"/>
+          <text x="745" y="360" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="bold">[D] MODUL CADANGAN</text>
+
+          <!-- Callout 5: Reclass Valve -->
+          <polyline points="594,268 680,235 835,235" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="594" cy="268" r="2.5" fill="#a855f7"/>
+          <text x="685" y="230" fill="#d8b4fe" font-family="monospace" font-size="10" font-weight="bold">[E] KATUP REKLASIFIKASI</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Telemetry Footer -->
+    <div class="plate-footer">
+      <div style="color: var(--text-muted);">INTERAKSI: HOVER/KLIK KOMPONEN RIG UNTUK ANATOMI • KLIK TOMBOL PROSEDUR UNTUK KALIBRASI AJE</div>
+      <div id="live-telemetry" style="color: var(--accent-success); font-weight: 600;">TELEMETRI: STANDBY — 0 DARI 4 PROSEDUR DIJALANKAN</div>
+    </div>
+  </div>
+
+  <!-- Control & Ledger Panels -->
+  <div class="grid-panels">
+    <!-- Left Panel: Actuators & Materiality -->
+    <div class="panel">
+      <div>
+        <h3>
+          <span>Panel Aktuator Pengujian Substantif</span>
+          <span style="font-size:10px; color:var(--text-muted);">STEP-BY-STEP CALIBRATION</span>
+        </h3>
+        <div class="btn-group">
+          <button class="control-btn" id="btn-reset" onclick="runCalibration('reset')">
+            <span>00. RESET KLIEN</span>
+            <span class="sub">Saldo Unadjusted</span>
+          </button>
+          <button class="control-btn" id="btn-cutoff" onclick="runCalibration('cutoff')">
+            <span>01. UJI PISAH BATAS</span>
+            <span class="sub">Cutoff & Cash/Retur</span>
+          </button>
+          <button class="control-btn" id="btn-confirm" onclick="runCalibration('confirm')">
+            <span>02. KONFIRMASI SA 505</span>
+            <span class="sub">Positif & Alternatif</span>
+          </button>
+          <button class="control-btn" id="btn-reserve" onclick="runCalibration('reserve')">
+            <span>03. CADANGAN ECL</span>
+            <span class="sub">Aging & Pailit 100%</span>
+          </button>
+          <button class="control-btn" id="btn-reclass" onclick="runCalibration('reclass')">
+            <span>04. REKLASIFIKASI</span>
+            <span class="sub">Kredit & Berelasi</span>
+          </button>
+          <button class="control-btn" id="btn-full" onclick="runCalibration('full')">
+            <span>05. FULL AJE (AUDITED)</span>
+            <span class="sub">Kalibrasi Lengkap</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stat-row">
+          <span class="label">Materialitas Pelaksanaan (Performance Materiality)</span>
+          <span class="val" style="color: var(--accent-warning);">Rp 250.000.000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Ambang Sepele (Clearly Trivial - 5% PM)</span>
+          <span class="val">Rp 12.500.000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Total Dampak Koreksi Audit (Gross AJE Impact)</span>
+          <span class="val" id="total-aje-val" style="color: var(--accent);">Rp 0</span>
+        </div>
+        <div class="stat-row" style="border-bottom:none;">
+          <span class="label">Kesimpulan Opini Audit (SA 700)</span>
+          <span class="val" id="opinion-status" style="color: var(--accent-warning);">BELUM DIKALIBRASI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Live General Ledger & AJE Journal -->
+    <div class="panel">
+      <div>
+        <h3>
+          <span id="right-panel-title">Buku Besar & Telemetri Saldo</span>
+          <div class="tab-bar">
+            <button class="tab-btn active" id="tab-gl" onclick="switchRightTab('gl')">SALDO GL</button>
+            <button class="tab-btn" id="tab-aje" onclick="switchRightTab('aje')">RINCIAN 7 AJE</button>
+          </div>
+        </h3>
+
+        <!-- View 1: General Ledger Balances -->
+        <div id="view-gl">
+          <div class="stat-row">
+            <span class="label">Piutang Usaha Bruto (GL 1120)</span>
+            <span class="val" id="gl-ar-val">Rp 2.850.000.000</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Cadangan Kerugian Piutang (GL 1125)</span>
+            <span class="val" id="gl-allowance-val" style="color: var(--accent-danger);">(Rp 114.000.000)</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Piutang Pihak Berelasi (GL 1180)</span>
+            <span class="val" id="gl-related-val">Rp 0</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Uang Muka Pelanggan / Saldo Kredit (GL 2140)</span>
+            <span class="val" id="gl-liab-val">Rp 0</span>
+          </div>
+          <div class="stat-row" style="border-top: 1px solid var(--border); margin-top: 4px; padding-top: 8px; border-bottom: none;">
+            <span class="label" style="font-weight: 700; color: var(--text-bright);">Net Realizable Value (NRV Piutang Usaha)</span>
+            <span class="val" id="nrv-val" style="color: var(--accent-success); font-weight: 700; font-size: 13.5px;">Rp 2.736.000.000</span>
+          </div>
+
+          <div class="audit-log" id="audit-log">
+            [09:00:00] Rig diinisialisasi. Saldo buku klien (Unadjusted) PT Triputra Mega Distribusi dimuat.
+          </div>
+        </div>
+
+        <!-- View 2: 7 AJE Schedule -->
+        <div id="view-aje" class="aje-list">
+          <div class="aje-item" id="aje-card-1">
+            <div class="aje-head"><span>AJE #1 & #2 — Koreksi Pisah Batas Penjualan</span><span>-Rp 210.000.000</span></div>
+            <div>Dr. Penjualan Rp 210jt | Cr. Piutang Usaha Rp 210jt (Net: FP-2398 -200jt, FP-2399 -140jt, FP-2401 +130jt).</div>
+          </div>
+          <div class="aje-item" id="aje-card-2">
+            <div class="aje-head"><span>AJE #3 — Pelunasan Kas Tertahan (Cutoff Kas)</span><span>-Rp 100.000.000</span></div>
+            <div>Dr. Kas di Bank Rp 100jt | Cr. Piutang Usaha Rp 100jt (Penerimaan 30 Des belum dibukukan).</div>
+          </div>
+          <div class="aje-item" id="aje-card-3">
+            <div class="aje-head"><span>AJE #4 — Retur Penjualan Sebelum Tutup Buku</span><span>-Rp 50.000.000</span></div>
+            <div>Dr. Retur Penjualan Rp 50jt | Cr. Piutang Usaha Rp 50jt (Nota Retur NR-088 tertanggal 29 Des).</div>
+          </div>
+          <div class="aje-item" id="aje-card-4">
+            <div class="aje-head"><span>AJE #5 — Reklasifikasi Saldo Kredit Pelanggan</span><span>+Rp 65.000.000</span></div>
+            <div>Dr. Piutang Usaha Rp 65jt | Cr. Uang Muka Pelanggan Rp 65jt (PT Prima Alkes).</div>
+          </div>
+          <div class="aje-item" id="aje-card-5">
+            <div class="aje-head"><span>AJE #6 — Reklasifikasi Pihak Berelasi</span><span>-Rp 220.000.000</span></div>
+            <div>Dr. Piutang Pihak Berelasi Rp 220jt | Cr. Piutang Usaha Rp 220jt (PT Mitra Sehat).</div>
+          </div>
+          <div class="aje-item" id="aje-card-6">
+            <div class="aje-head"><span>AJE #7 — Penyesuaian Beban Kerugian Kredit</span><span>-Rp 460.450.000</span></div>
+            <div>Dr. Beban Kerugian Kredit Rp 460,45jt | Cr. Cadangan Kerugian Piutang Rp 460,45jt (PT Inti Bio Pailit 100%).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // State Management
+  const auditState = {
+    cutoffFixed: false,
+    confirmVerified: false,
+    reserveCalibrated: false,
+    reclassDone: false
+  };
+
+  let showLabels = true;
+  let isExploded = false;
+  let isXray = false;
+
+  // Anatomy Knowledge Base
+  const anatomyInfo = {
+    base: {
+      tag: "KOMPONEN #01 // MASTER TEST BED",
+      title: "Landasan Pengujian Substantif (SA 505 / Arens Ch. 16)",
+      desc: "Struktur dasar tempat seluruh populasi piutang usaha PT Triputra Mega Distribusi (Rp 2,85 Miliar) diuji terhadap asersi laporan keuangan dengan ambang Materialitas Pelaksanaan Rp 250 juta.",
+      meta: "POPULASI AWAL: Rp 2.850.000.000 | PM: Rp 250.000.000",
+      color: "#38bdf8"
+    },
+    gantry: {
+      tag: "KOMPONEN #02 // TRANSVERSE GANTRY RAIL",
+      title: "Rel Panduan Prosedur Audit",
+      desc: "Mengarahkan kepala sensor (audit probe) secara presisi ke setiap titik risiko salah saji material mulai dari uji pisah batas, konfirmasi eksternal, hingga estimasi cadangan kerugian kredit.",
+      meta: "STANDAR: SA 330 (Respons Auditor terhadap Risiko)",
+      color: "#94a3b8"
+    },
+    plunger: {
+      tag: "KOMPONEN #03 // AUDIT PROBE & SPRING DAMPER",
+      title: "Aktuator Inspeksi Bukti & Dokumen Sumber",
+      desc: "Menekan dan memverifikasi dokumen pendukung seperti Bill of Lading (FOB Shipping vs Destination), rekening koran, nota retur, dan jadwal umur piutang (Aging Schedule).",
+      meta: "BUKTI AUDIT: Faktur, Surat Jalan, Rekening Koran",
+      color: "#f59e0b"
+    },
+    dial: {
+      tag: "KOMPONEN #04 // NRV DIAL GAUGE",
+      title: "Indikator Nilai Realisasi Neto (Net Realizable Value)",
+      desc: "Mengukur saldo piutang usaha bersih yang benar-benar dapat ditagih setelah dikurangi koreksi salah saji dan cadangan kerugian piutang sesuai PSAK 71 / IFRS 9.",
+      meta: "ASERSI: Valuation and Allocation (Penilaian)",
+      color: "#10b981"
+    },
+    cutoff: {
+      tag: "KAMAR UJI #01 // CUTOFF CHAMBER",
+      title: "Stasiun Uji Pisah Batas (Sales, Cash & Return Cutoff)",
+      desc: "Mendeteksi pengiriman akhir tahun (FP-2398 FOB Destination, FP-2399, FP-2401 unrecorded), kas tertahan Rp 100jt, dan retur NR-088 Rp 50jt.",
+      meta: "DAMPAK BERSIH PIUTANG: -Rp 360.000.000 (AJE #1 - #4)",
+      color: "#f59e0b"
+    },
+    confirm: {
+      tag: "KAMAR UJI #02 // SA 505 CONFIRMATION MATRIX",
+      title: "Matriks Konfirmasi Eksternal & Prosedur Alternatif",
+      desc: "Memverifikasi eksistensi dan hak tagih melalui konfirmasi positif langsung kepada debitur, serta pemeriksaan pelunasan setelah tanggal neraca (subsequent cash receipts) untuk Klinik Sejahtera (Rp 75jt).",
+      meta: "ASERSI: Existence & Rights (Eksistensi & Hak)",
+      color: "#38bdf8"
+    },
+    reserve: {
+      tag: "KAMAR UJI #03 // ALLOWANCE & ECL MODULE",
+      title: "Modul Kalibrasi Cadangan Kerugian Piutang",
+      desc: "Mengevaluasi kecukupan penyisihan piutang tak tertagih. PT Inti Bio Perkasa (Rp 520jt) berstatus PKPU/Pailit wajib dicadangkan 100%, menambah cadangan sebesar Rp 460.450.000.",
+      meta: "DAMPAK CADANGAN: +Rp 460.450.000 (AJE #7)",
+      color: "#ef4444"
+    },
+    reclass: {
+      tag: "KATUP #04 // CLASSIFICATION & DISCLOSURE VALVE",
+      title: "Katup Reklasifikasi Penyajian Neraca",
+      desc: "Memisahkan saldo kredit pelanggan PT Prima Alkes (Rp 65jt) ke liabilitas jangka pendek dan memisahkan piutang pihak berelasi PT Mitra Sehat (Rp 220jt) agar penyajian wajar.",
+      meta: "ASERSI: Presentation & Disclosure (AJE #5 & #6)",
+      color: "#a855f7"
+    }
+  };
+
+  function inspectPart(partKey) {
+    const info = anatomyInfo[partKey];
+    if (!info) return;
+    const hud = document.getElementById('anatomy-hud');
+    hud.style.borderLeftColor = info.color;
+    document.getElementById('hud-tag').textContent = info.tag;
+    document.getElementById('hud-tag').style.color = info.color;
+    document.getElementById('hud-title').textContent = info.title;
+    document.getElementById('hud-desc').textContent = info.desc;
+    document.getElementById('hud-meta').textContent = info.meta;
+  }
+
+  // Visual Mode Toggles
+  function toggleCallouts() {
+    showLabels = !showLabels;
+    const btn = document.getElementById('btn-labels');
+    const callouts = document.getElementById('anatomy-callouts');
+    btn.textContent = showLabels ? 'LABEL ANATOMI: ON' : 'LABEL ANATOMI: OFF';
+    btn.classList.toggle('active', showLabels);
+    callouts.classList.toggle('callout-hidden', !showLabels);
+  }
+
+  function toggleExploded() {
+    isExploded = !isExploded;
+    const btn = document.getElementById('btn-exploded');
+    btn.textContent = isExploded ? 'EXPLODED VIEW: ON' : 'EXPLODED VIEW: OFF';
+    btn.classList.toggle('active', isExploded);
+
+    document.getElementById('layer-base').style.transform = isExploded ? 'translateY(28px)' : 'translateY(0px)';
+    document.getElementById('layer-specimens').style.transform = isExploded ? 'translateY(10px)' : 'translateY(0px)';
+    document.getElementById('layer-structure').style.transform = isExploded ? 'translateY(-16px)' : 'translateY(0px)';
+    document.getElementById('layer-mechanism').style.transform = isExploded ? 'translateY(-28px)' : 'translateY(0px)';
+    document.getElementById('layer-dial').style.transform = isExploded ? 'translate(480px, 58px)' : 'translate(480px, 92px)';
+  }
+
+  function toggleXray() {
+    isXray = !isXray;
+    const btn = document.getElementById('btn-xray');
+    btn.textContent = isXray ? 'X-RAY MODE: ON' : 'X-RAY MODE: OFF';
+    btn.classList.toggle('active', isXray);
+
+    const basePlate = document.getElementById('base-top-plate');
+    basePlate.style.fillOpacity = isXray ? '0.25' : '1';
+    document.getElementById('layer-structure').style.opacity = isXray ? '0.45' : '1';
+  }
+
+  function switchRightTab(tab) {
+    document.getElementById('tab-gl').classList.toggle('active', tab === 'gl');
+    document.getElementById('tab-aje').classList.toggle('active', tab === 'aje');
+    document.getElementById('view-gl').style.display = tab === 'gl' ? 'block' : 'none';
+    document.getElementById('view-aje').style.display = tab === 'aje' ? 'flex' : 'none';
+  }
+
+  function log(msg, type = '') {
+    const logBox = document.getElementById('audit-log');
+    const time = new Date().toTimeString().split(' ')[0];
+    const color = type === 'warn' ? '#fbbf24' : (type === 'err' ? '#f87171' : (type === 'ok' ? '#34d399' : '#94a3b8'));
+    logBox.innerHTML += `<br>[${time}] <span style="color:${color}">${msg}</span>`;
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  function runCalibration(action) {
+    const gantry = document.getElementById('gantry-carriage');
+    const laser = document.getElementById('laser-beam');
+
+    // Clear active class on buttons
+    document.querySelectorAll('.control-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('btn-' + action);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    if (action === 'reset') {
+      auditState.cutoffFixed = false;
+      auditState.confirmVerified = false;
+      auditState.reserveCalibrated = false;
+      auditState.reclassDone = false;
+      gantry.style.transform = 'translate(0px, 0px)';
+      laser.setAttribute('stroke', '#ef4444');
+      inspectPart('base');
+      log('Sistem di-reset ke saldo awal klien (Unadjusted Trial Balance).', 'warn');
+    } 
+    else if (action === 'cutoff') {
+      auditState.cutoffFixed = true;
+      gantry.style.transform = 'translate(-155px, 28px)';
+      laser.setAttribute('stroke', '#f59e0b');
+      inspectPart('cutoff');
+      log('Uji Pisah Batas: Koreksi penjualan -Rp 210jt, kas tertahan -Rp 100jt, retur NR-088 -Rp 50jt (Net -Rp 360jt).', 'err');
+    }
+    else if (action === 'confirm') {
+      auditState.confirmVerified = true;
+      gantry.style.transform = 'translate(0px, 82px)';
+      laser.setAttribute('stroke', '#38bdf8');
+      inspectPart('confirm');
+      log('Konfirmasi SA 505: 4 konfirmasi positif cocok; Klinik Sejahtera (Rp 75jt) lolos uji subsequent cash receipt.', 'ok');
+    }
+    else if (action === 'reserve') {
+      auditState.reserveCalibrated = true;
+      gantry.style.transform = 'translate(155px, 28px)';
+      laser.setAttribute('stroke', '#ef4444');
+      inspectPart('reserve');
+      log('Penilaian Cadangan ECL: PT Inti Bio Perkasa (Rp 520jt) pailit dicadangkan 100%. Tambahan beban Rp 460.450.000.', 'err');
+    }
+    else if (action === 'reclass') {
+      auditState.reclassDone = true;
+      gantry.style.transform = 'translate(80px, -32px)';
+      laser.setAttribute('stroke', '#a855f7');
+      inspectPart('reclass');
+      log('Reklasifikasi: Saldo kredit PT Prima Alkes (+Rp 65jt ke Liabilitas); Piutang Berelasi PT Mitra Sehat (-Rp 220jt).', 'warn');
+    }
+    else if (action === 'full') {
+      auditState.cutoffFixed = true;
+      auditState.confirmVerified = true;
+      auditState.reserveCalibrated = true;
+      auditState.reclassDone = true;
+      gantry.style.transform = 'translate(0px, 12px)';
+      laser.setAttribute('stroke', '#10b981');
+      inspectPart('dial');
+      log('Kalibrasi penuh selesai: 7 AJE dibukukan. Saldo Piutang Usaha wajar sesuai SAK.', 'ok');
+    }
+
+    recomputeTelemetry();
+  }
+
+  function recomputeTelemetry() {
+    let ar = 2850000000;
+    let allowance = 114000000;
+    let related = 0;
+    let liab = 0;
+    let grossImpact = 0;
+    let stepsDone = 0;
+
+    if (auditState.cutoffFixed) {
+      ar -= 360000000;
+      grossImpact += 360000000;
+      stepsDone++;
+    }
+    if (auditState.confirmVerified) {
+      stepsDone++;
+    }
+    if (auditState.reclassDone) {
+      ar = ar + 65000000 - 220000000;
+      related += 220000000;
+      liab += 65000000;
+      grossImpact += 285000000;
+      stepsDone++;
+    }
+    if (auditState.reserveCalibrated) {
+      allowance = 574450000;
+      grossImpact += 460450000;
+      stepsDone++;
+    }
+
+    // Net Realizable Value of Trade AR (GL 1120 - GL 1125)
+    const tradeArNrv = ar - allowance;
+
+    // Update Button Completed Badges
+    document.getElementById('btn-cutoff').classList.toggle('completed', auditState.cutoffFixed);
+    document.getElementById('btn-confirm').classList.toggle('completed', auditState.confirmVerified);
+    document.getElementById('btn-reserve').classList.toggle('completed', auditState.reserveCalibrated);
+    document.getElementById('btn-reclass').classList.toggle('completed', auditState.reclassDone);
+
+    // Update AJE Schedule Cards
+    document.getElementById('aje-card-1').classList.toggle('booked', auditState.cutoffFixed);
+    document.getElementById('aje-card-2').classList.toggle('booked', auditState.cutoffFixed);
+    document.getElementById('aje-card-3').classList.toggle('booked', auditState.cutoffFixed);
+    document.getElementById('aje-card-4').classList.toggle('booked', auditState.reclassDone);
+    document.getElementById('aje-card-5').classList.toggle('booked', auditState.reclassDone);
+    document.getElementById('aje-card-6').classList.toggle('booked', auditState.reserveCalibrated);
+
+    // Update GL Display
+    document.getElementById('gl-ar-val').textContent = 'Rp ' + ar.toLocaleString('id-ID');
+    document.getElementById('gl-allowance-val').textContent = '(Rp ' + allowance.toLocaleString('id-ID') + ')';
+    document.getElementById('gl-related-val').textContent = 'Rp ' + related.toLocaleString('id-ID');
+    document.getElementById('gl-liab-val').textContent = 'Rp ' + liab.toLocaleString('id-ID');
+    document.getElementById('nrv-val').textContent = 'Rp ' + tradeArNrv.toLocaleString('id-ID');
+    document.getElementById('total-aje-val').textContent = 'Rp ' + grossImpact.toLocaleString('id-ID');
+
+    // Update Dial Gauge
+    document.getElementById('dial-readout').textContent = 'Rp ' + (tradeArNrv / 1000000000).toFixed(3) + ' B';
+    const maxImpact = 1105450000;
+    const needleAngle = 48 - (grossImpact / maxImpact) * 92;
+    document.getElementById('gauge-needle').style.transform = `rotate(${needleAngle}deg)`;
+
+    // Update Materiality HUD Bar
+    const pmRatio = (grossImpact / 250000000).toFixed(2);
+    const barPct = Math.min((grossImpact / maxImpact) * 100, 100);
+    const matBar = document.getElementById('mat-bar');
+    matBar.style.width = barPct + '%';
+    matBar.style.background = grossImpact > 250000000 ? '#ef4444' : '#10b981';
+    document.getElementById('mat-ratio').textContent = `${pmRatio}x PM`;
+    document.getElementById('mat-ratio').style.color = grossImpact > 250000000 ? '#f87171' : '#34d399';
+
+    // Update Status & Opinion
+    const machineStatus = document.getElementById('machine-status');
+    const liveTelemetry = document.getElementById('live-telemetry');
+    const opinionStatus = document.getElementById('opinion-status');
+
+    if (stepsDone === 4) {
+      machineStatus.textContent = 'STATUS: CALIBRATED & AUDITED (SA 505 / 700 OK)';
+      machineStatus.style.color = '#10b981';
+      liveTelemetry.textContent = 'TELEMETRI: RIG TERKALIBRASI PENUH — NRV PIUTANG USAHA Rp 1.760.550.000 (7 AJE)';
+      opinionStatus.textContent = 'WAJAR TANPA PENGECUALIAN (JIKA AJE DIBUKUKAN)';
+      opinionStatus.style.color = '#10b981';
+    } else if (stepsDone > 0) {
+      machineStatus.textContent = `STATUS: KALIBRASI PARSIAL (${stepsDone}/4 MODUL)`;
+      machineStatus.style.color = '#f59e0b';
+      liveTelemetry.textContent = `TELEMETRI: ${stepsDone} DARI 4 PROSEDUR AKTIF — DAMPAK SALAH SAJI Rp ${grossImpact.toLocaleString('id-ID')}`;
+      opinionStatus.textContent = 'SALAH SAJI MATERIAL TERDETEKSI (> PM)';
+      opinionStatus.style.color = '#ef4444';
+    } else {
+      machineStatus.textContent = 'STATUS: STANDBY (UNADJUSTED)';
+      machineStatus.style.color = '#f59e0b';
+      liveTelemetry.textContent = 'TELEMETRI: STANDBY — 0 DARI 4 PROSEDUR DIJALANKAN';
+      opinionStatus.textContent = 'BELUM DIKALIBRASI';
+      opinionStatus.style.color = '#f59e0b';
+    }
+  }
+</script>
+
+</body>
+</html>

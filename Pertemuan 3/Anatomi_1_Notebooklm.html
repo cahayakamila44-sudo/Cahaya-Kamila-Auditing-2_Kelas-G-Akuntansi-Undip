@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomi Rig Audit Piutang Usaha - Arens Ch. 16</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-warning: #d29922;
+      --accent-danger: #f85149;
+      --accent-success: #3fb950;
+      --text: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --text-muted: #8b949e;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    /* Plate Frame */
+    .plate-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .plate-header {
+      padding: 12px 20px;
+      background: #090d13;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .plate-header .spec { color: var(--accent); font-weight: bold; }
+    .plate-header .status { color: var(--accent-warning); }
+    
+    /* Stage Viewport */
+    .viewport {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #1c2430 0%, #0d1117 80%);
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: crosshair;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+    
+    /* Telemetry Footer */
+    .plate-footer {
+      padding: 14px 20px;
+      background: #090d13;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .hint { color: var(--text-muted); }
+    .telemetry { color: var(--accent-success); font-weight: 600; }
+    
+    /* Dashboard & Control Panels */
+    .grid-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .panel h3 {
+      font-size: 14px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dotted rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+    .stat-row .label { color: var(--text-muted); }
+    .stat-row .val { font-family: var(--font-mono); color: var(--text-bright); font-weight: 500; }
+    
+    /* Interactive Button Matrix */
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button.control-btn {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    button.control-btn:hover {
+      background: #30363d;
+      border-color: var(--accent);
+      color: var(--text-bright);
+    }
+    button.control-btn.active {
+      background: #1f6feb;
+      border-color: #58a6ff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(31, 111, 235, 0.4);
+    }
+    .audit-log {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      background: #090d13;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      height: 120px;
+      overflow-y: auto;
+    }
+    .audit-log span.highlight { color: var(--accent-warning); }
+    .audit-log span.err { color: var(--accent-danger); }
+    .audit-log span.ok { color: var(--accent-success); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Engineering Plate Card -->
+  <div class="plate-card">
+    <div class="plate-header">
+      <span class="spec">FIG 16-A1 : AR SUBSTANTIVE TEST RIG</span>
+      <span>KLIEN: PT TRIPUTRA MEGA DISTRIBUSI</span>
+      <span class="status" id="machine-status">STATUS: STANDBY (UNADJUSTED)</span>
+    </div>
+
+    <!-- Isometric SVG Machine Viewport -->
+    <div class="viewport" id="viewport">
+      <svg viewBox="0 0 900 460" id="iso-rig">
+        <defs>
+          <!-- Tone Gradients -->
+          <linearGradient id="metal-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3a4553"/>
+            <stop offset="100%" stop-color="#222b35"/>
+          </linearGradient>
+          <linearGradient id="metal-left" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2a333e"/>
+            <stop offset="100%" stop-color="#181e26"/>
+          </linearGradient>
+          <linearGradient id="metal-right" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1f262f"/>
+            <stop offset="100%" stop-color="#11161c"/>
+          </linearGradient>
+          <linearGradient id="glow-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd33d"/>
+            <stop offset="100%" stop-color="#d29922"/>
+          </linearGradient>
+          <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- 1. BASE: Ground Plate & Dampers (Z: 0 to 20) -->
+        <g id="layer-base">
+          <!-- Rubber Dampers -->
+          <ellipse cx="250" cy="380" rx="36" ry="18" fill="#0b0e12" />
+          <ellipse cx="650" cy="380" rx="36" ry="18" fill="#0b0e12" />
+          <ellipse cx="450" cy="420" rx="36" ry="18" fill="#0b0e12" />
+          <ellipse cx="450" cy="220" rx="36" ry="18" fill="#0b0e12" />
+          
+          <!-- Master Baseplate (Isometric Slab) -->
+          <!-- Left Face -->
+          <polygon points="180,300 450,420 450,440 180,320" fill="url(#metal-left)" />
+          <!-- Right Face -->
+          <polygon points="450,420 720,300 720,320 450,440" fill="url(#metal-right)" />
+          <!-- Top Working Bed -->
+          <polygon points="450,180 720,300 450,420 180,300" fill="url(#metal-top)" stroke="#485666" stroke-width="1.5" />
+          
+          <!-- Engineering Ticks & Oil Channel on Bed -->
+          <polygon points="450,200 690,305 450,405 210,305" fill="#1b222a" stroke="#2d3744" stroke-width="1" />
+          <line x1="280" y1="270" x2="310" y2="283" stroke="#8b949e" stroke-width="1.5" />
+          <line x1="340" y1="297" x2="370" y2="310" stroke="#8b949e" stroke-width="1.5" />
+          <line x1="400" y1="324" x2="430" y2="337" stroke="#8b949e" stroke-width="1.5" />
+          <text x="235" y="325" fill="#58a6ff" font-family="monospace" font-size="9" transform="rotate(24 235 325)">SA 505 / ARENS CH-16 BED</text>
+        </g>
+
+        <!-- 2. STRUCTURE: Gantry Posts & Rail Combs (Z: 20 to 140) -->
+        <g id="layer-structure">
+          <!-- Left Post -->
+          <polygon points="270,180 290,170 290,260 270,270" fill="url(#metal-left)" />
+          <polygon points="290,170 310,180 310,270 290,260" fill="url(#metal-right)" />
+          <polygon points="270,180 290,170 310,180 290,190" fill="#4d5c6e" />
+
+          <!-- Right Post -->
+          <polygon points="590,180 610,170 610,260 590,270" fill="url(#metal-left)" />
+          <polygon points="610,170 630,180 630,270 610,260" fill="url(#metal-right)" />
+          <polygon points="590,180 610,170 630,180 610,190" fill="#4d5c6e" />
+
+          <!-- Dual Transverse Guide Rails -->
+          <line x1="290" y1="180" x2="610" y2="180" stroke="#7d8b99" stroke-width="6" stroke-linecap="round" />
+          <line x1="290" y1="195" x2="610" y2="195" stroke="#485666" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- 3. MECHANISM: Sliding Carriage & Sensor Plungers -->
+        <g id="layer-mechanism">
+          <!-- Traverse Carriage (Interactive Position) -->
+          <g id="gantry-carriage" transform="translate(0, 0)" style="transition: transform 0.4s ease-out;">
+            <!-- Bushing Blocks -->
+            <polygon points="430,165 470,165 470,205 430,205" fill="#2d3744" stroke="#58a6ff" stroke-width="1.5" />
+            <!-- Vertical Piston Shaft -->
+            <line id="plunger-shaft" x1="450" y1="205" x2="450" y2="280" stroke="#c9d1d9" stroke-width="5" stroke-linecap="round" />
+            <!-- Spring Damper Coils -->
+            <path d="M443,215 Q457,220 443,225 Q457,230 443,235 Q457,240 443,245" fill="none" stroke="#e3b341" stroke-width="2.5" />
+            <!-- Sensor Head/Probing Tip -->
+            <polygon id="sensor-head" points="435,280 465,280 450,300" fill="#f85149" filter="url(#neon-glow)" />
+          </g>
+        </g>
+
+        <!-- 4. SUBJECT: Precision Dial Gauge (Audited Balance Dial) -->
+        <g id="layer-dial" transform="translate(450, 105)">
+          <!-- Bezel Ring -->
+          <circle cx="0" cy="0" r="62" fill="#161b22" stroke="#30363d" stroke-width="4" />
+          <circle cx="0" cy="0" r="54" fill="#0d1117" stroke="#485666" stroke-width="1" />
+          <!-- Gauge Ticks -->
+          <line x1="0" y1="-48" x2="0" y2="-40" stroke="#8b949e" stroke-width="2" />
+          <line x1="38" y1="-24" x2="32" y2="-20" stroke="#8b949e" stroke-width="2" />
+          <line x1="48" y1="0" x2="40" y2="0" stroke="#8b949e" stroke-width="2" />
+          <line x1="-38" y1="-24" x2="-32" y2="-20" stroke="#8b949e" stroke-width="2" />
+          <line x1="-48" y1="0" x2="-40" y2="0" stroke="#8b949e" stroke-width="2" />
+          <!-- Dial Face Legend -->
+          <text x="0" y="-18" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="8">NET REALIZABLE VAL</text>
+          <text id="dial-readout" x="0" y="24" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-weight="bold" font-size="11">Rp 2.736 B</text>
+          <!-- Needle Indicator -->
+          <line id="gauge-needle" x1="0" y1="8" x2="0" y2="-44" stroke="#f85149" stroke-width="2.5" stroke-linecap="round" transform="rotate(45)" style="transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);" />
+          <circle cx="0" cy="8" r="4" fill="#f85149" />
+        </g>
+
+        <!-- 5. THREE SPECIMEN CHAMBERS: Transaction Vouchers on Bed -->
+        <!-- Chamber 1: Cutoff Stage (Left) -->
+        <g id="specimen-cutoff" transform="translate(300, 310)" class="specimen" style="cursor: pointer;">
+          <polygon points="0,-15 35,5 0,25 -35,5" fill="#21262d" stroke="#d29922" stroke-width="1.5" />
+          <text x="0" y="8" text-anchor="middle" fill="#d29922" font-family="monospace" font-size="9" font-weight="bold">CUTOFF</text>
+        </g>
+
+        <!-- Chamber 2: Confirmation Matrix (Center) -->
+        <g id="specimen-confirm" transform="translate(450, 370)" class="specimen" style="cursor: pointer;">
+          <polygon points="0,-15 35,5 0,25 -35,5" fill="#21262d" stroke="#58a6ff" stroke-width="1.5" />
+          <text x="0" y="8" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="9" font-weight="bold">SA 505</text>
+        </g>
+
+        <!-- Chamber 3: Bad Debt Reserves (Right) -->
+        <g id="specimen-reserve" transform="translate(600, 310)" class="specimen" style="cursor: pointer;">
+          <polygon points="0,-15 35,5 0,25 -35,5" fill="#21262d" stroke="#f85149" stroke-width="1.5" />
+          <text x="0" y="8" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="9" font-weight="bold">ALLOWANCE</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Telemetry Footer Bar -->
+    <div class="plate-footer">
+      <div class="hint">INTERAKSI: KLIK TOMBOL AUDIT ATAU PENGUJIAN SALDO UNTUK MENGGERAKKAN GANTRY PLUNGER</div>
+      <div class="telemetry" id="live-telemetry">TELEMETRI: CALIBRATION NOMINAL (0 ERRORS FIXED)</div>
+    </div>
+  </div>
+
+  <!-- Operational Control Panels -->
+  <div class="grid-panels">
+    <!-- Audit Actuator Knobs -->
+    <div class="panel">
+      <h3>Mekanisme Pengujian Substantif (Arens Ch. 16)</h3>
+      <div class="btn-group">
+        <button class="control-btn" onclick="runCalibration('reset')">00. RESET KLIEN</button>
+        <button class="control-btn" onclick="runCalibration('cutoff')">01. UJI PISAH BATAS</button>
+        <button class="control-btn" onclick="runCalibration('confirm')">02. KONFIRMASI SA 505</button>
+        <button class="control-btn" onclick="runCalibration('reserve')">03. CADANGAN ECL</button>
+        <button class="control-btn" onclick="runCalibration('reclass')">04. REKLASIFIKASI</button>
+        <button class="control-btn active" onclick="runCalibration('full')">05. FULL AJE (AUDITED)</button>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div class="stat-row">
+          <span class="label">Materialitas Pelaksanaan (PM)</span>
+          <span class="val" style="color: var(--accent-warning);">Rp 250.000.000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Ambang Sepele (Clearly Trivial - 5%)</span>
+          <span class="val">Rp 12.500.000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Akumulasi Koreksi Audit (Net AJE)</span>
+          <span class="val" id="total-aje-val">Rp 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Readout & Log -->
+    <div class="panel">
+      <h3>Buku Besar & Jurnal Penyesuaian (AJE)</h3>
+      <div class="stat-row">
+        <span class="label">Piutang Bruto (GL 1120)</span>
+        <span class="val" id="gl-ar-val">Rp 2.850.000.000</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Cadangan Kerugian (GL 1125)</span>
+        <span class="val" id="gl-allowance-val" style="color: var(--accent-danger);">(Rp 114.000.000)</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Piutang Pihak Berelasi (GL 1180)</span>
+        <span class="val" id="gl-related-val">Rp 0</span>
+      </div>
+      <div class="stat-row" style="border-top: 1px solid var(--border); margin-top: 4px; padding-top: 6px;">
+        <span class="label" style="font-weight: bold; color: var(--text-bright);">Net Realizable Value (NRV)</span>
+        <span class="val" id="nrv-val" style="color: var(--accent-success); font-weight: bold;">Rp 2.736.000.000</span>
+      </div>
+
+      <div class="audit-log" id="audit-log" style="margin-top: 10px;">
+        [09:00:00] Rig initialized. Standby unadjusted trial balance loaded.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mathematical Domain State (PT Triputra Mega Distribusi)
+  const auditState = {
+    cutoffFixed: false,
+    confirmVerified: false,
+    reserveCalibrated: false,
+    reclassDone: false
+  };
+
+  const gantry = document.getElementById('gantry-carriage');
+  const needle = document.getElementById('gauge-needle');
+  const dialReadout = document.getElementById('dial-readout');
+  const machineStatus = document.getElementById('machine-status');
+  const liveTelemetry = document.getElementById('live-telemetry');
+  const logBox = document.getElementById('audit-log');
+
+  const glAr = document.getElementById('gl-ar-val');
+  const glAllowance = document.getElementById('gl-allowance-val');
+  const glRelated = document.getElementById('gl-related-val');
+  const nrvVal = document.getElementById('nrv-val');
+  const totalAjeVal = document.getElementById('total-aje-val');
+
+  function log(msg, type = '') {
+    const time = new Date().toTimeString().split(' ')[0];
+    const spanClass = type === 'warn' ? 'highlight' : (type === 'err' ? 'err' : (type === 'ok' ? 'ok' : ''));
+    logBox.innerHTML += `<br>[${time}] <span class="${spanClass}">${msg}</span>`;
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  function runCalibration(action) {
+    if (action === 'reset') {
+      auditState.cutoffFixed = false;
+      auditState.confirmVerified = false;
+      auditState.reserveCalibrated = false;
+      auditState.reclassDone = false;
+      gantry.style.transform = 'translate(0px, 0px)';
+      needle.style.transform = 'rotate(45deg)';
+      log('Sistem dikembalikan ke saldo buku klien (Unadjusted).', 'warn');
+    } 
+    else if (action === 'cutoff') {
+      auditState.cutoffFixed = true;
+      gantry.style.transform = 'translate(-150px, 50px)';
+      log('Uji Pisah Batas: Koreksi FOB Destination FP-2398 (-200M), FOB Shipping FP-2399 (-140M), Unrecorded FP-2401 (+130M), Kas tertahan (-100M), Retur NR-088 (-50M).', 'err');
+    }
+    else if (action === 'confirm') {
+      auditState.confirmVerified = true;
+      gantry.style.transform = 'translate(0px, 90px)';
+      log('Konfirmasi SA 505: 4 konfirmasi berespons diverifikasi; Klinik Sejahtera (Rp 75M nonrespons) diverifikasi via subsequent cash receipt.', 'ok');
+    }
+    else if (action === 'reserve') {
+      auditState.reserveCalibrated = true;
+      gantry.style.transform = 'translate(150px, 50px)';
+      log('Penilaian Cadangan: PT Inti Bio Perkasa (Rp 520M) PKPU/Pailit dicadangkan 100%. Kekurangan cadangan Rp 460.450.000.', 'err');
+    }
+    else if (action === 'reclass') {
+      auditState.reclassDone = true;
+      gantry.style.transform = 'translate(60px, -20px)';
+      log('Reklasifikasi: PT Prima Alkes (Saldo kredit Rp 65M) -> Liabilitas; PT Mitra Sehat (Rp 220M) -> Piutang Berelasi.', 'warn');
+    }
+    else if (action === 'full') {
+      auditState.cutoffFixed = true;
+      auditState.confirmVerified = true;
+      auditState.reserveCalibrated = true;
+      auditState.reclassDone = true;
+      gantry.style.transform = 'translate(0px, 20px)';
+      needle.style.transform = 'rotate(-38deg)';
+      log('Seluruh AJE #1 s.d #7 diterapkan. Saldo Piutang Usaha wajar terkalibrasi.', 'ok');
+    }
+
+    recomputeTelemetry();
+  }
+
+  function recomputeTelemetry() {
+    let ar = 2850000000;
+    let allowance = 114000000;
+    let related = 0;
+    let netAje = 0;
+
+    if (auditState.cutoffFixed) {
+      // Net cutoff impact to AR: -200M - 140M + 130M - 100M - 50M = -360M
+      ar -= 360000000;
+      netAje += 360000000;
+    }
+    if (auditState.reclassDone) {
+      // +65M from credit balance reclass, -220M to related party = -155M
+      ar = ar + 65000000 - 220000000;
+      related += 220000000;
+      netAje += 285000000;
+    }
+    if (auditState.reserveCalibrated) {
+      allowance = 574450000; // calibrated allowance
+      netAje += 460450000;
+    }
+
+    const nrv = (ar + related) - allowance;
+    const arOnlyNrv = ar - allowance;
+
+    // Update Telemetry Display
+    glAr.textContent = 'Rp ' + ar.toLocaleString('id-ID');
+    glAllowance.textContent = '(Rp ' + allowance.toLocaleString('id-ID') + ')';
+    glRelated.textContent = 'Rp ' + related.toLocaleString('id-ID');
+    nrvVal.textContent = 'Rp ' + nrv.toLocaleString('id-ID');
+    totalAjeVal.textContent = 'Rp ' + netAje.toLocaleString('id-ID');
+
+    dialReadout.textContent = 'Rp ' + (nrv / 1000000000).toFixed(3) + ' B';
+
+    if (auditState.cutoffFixed && auditState.confirmVerified && auditState.reserveCalibrated && auditState.reclassDone) {
+      machineStatus.textContent = 'STATUS: FULLY AUDITED & CALIBRATED (SA 505 COMPLIANT)';
+      machineStatus.style.color = 'var(--accent-success)';
+      liveTelemetry.textContent = 'TELEMETRI: RIG LOCKED ON TRUE NRV Rp 1.980.550.000 | 7 AJE DIBUKUKAN';
+      needle.style.transform = 'rotate(-35deg)';
+    } else {
+      machineStatus.textContent = 'STATUS: IN TESTING / PARTIAL CALIBRATION';
+      machineStatus.style.color = 'var(--accent-warning)';
+      liveTelemetry.textContent = `TELEMETRI: INTERMEDIATE RECALIBRATION ACTIVE (AJE: Rp ${netAje.toLocaleString('id-ID')})`;
+      const rot = 45 - (netAje / 1365450000) * 80;
+      needle.style.transform = `rotate(${rot}deg)`;
+    }
+  }
+
+  // Bind Specimen Clicks
+  document.getElementById('specimen-cutoff').addEventListener('click', () => runCalibration('cutoff'));
+  document.getElementById('specimen-confirm').addEventListener('click', () => runCalibration('confirm'));
+  document.getElementById('specimen-reserve').addEventListener('click', () => runCalibration('reserve'));
+</script>
+
+</body>
+</html>
