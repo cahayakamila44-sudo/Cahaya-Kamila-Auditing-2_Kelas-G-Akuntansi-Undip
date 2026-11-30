@@ -1,0 +1,181 @@
+================================================================================
+LAPORAN HASIL PEMERIKSAAN AUDIT & DESAIN SIMULASI DIORAMA 3D ISOMETRIK
+PT MEDIKA FARMA NUSANTARA (MFN) - TAHUN BUKU 31 DESEMBER 2023
+KAP TANUDIREDJA, SUTANTO, FAHMI, BAMBANG & REKAN
+Index Kertas Kerja Pemeriksaan (KKP): WP-F-18
+Siklus: Pengadaan Barang/Jasa dan Pembayaran (Acquisition & Payment Cycle)
+Standar Audit: Standar Profesional Akuntan Publik (SPAP) & Arens Chapter 18
+================================================================================
+
+I. INFORMASI PERIKATAN DAN PROFIL AUDIT
+--------------------------------------------------------------------------------
+1. Entitas Klien           : PT Medika Farma Nusantara (MFN)
+2. Bidang Usaha            : Industri Manufaktur Farmasi & Distribusi Alat Kesehatan
+3. Periode Laporan Keuangan: Tahun Buku Berakhir per 31 Desember 2023
+4. Firma Audit Eksternal   : KAP Tanudiredja, Sutanto, Fahmi, Bambang & Rekan
+5. Tim Perikatan Audit     : Tim Audit G (Auditor Senior & Asisten Staf)
+6. Tanggal Pekerjaan Lapangan: 18 Januari 2024
+7. Materialitas Pelaksanaan: Rp150.000.000 (Performance Materiality)
+8. Ambang Batas Toleransi  : Setiap salah saji agregat yang melebihi materialitas
+                             pelaksanaan mewajibkan usulan penyesuaian jurnal (AJE).
+
+--------------------------------------------------------------------------------
+II. RINGKASAN TEMUAN AUDIT LAPANGAN BERDASARKAN 5 ZONA ARTEFAK KASUS
+--------------------------------------------------------------------------------
+
+ZONA 1: RECEIVING DOCK (GUDANG PENERIMAAN BAHAN BAKU)
+- Dokumen Sumber Terkait : Paket Voucher V-23-1288, PO-2023-8891, LPB No. 8941
+- Pemasok / Vendor       : PT Kimia Prima Farma (NPWP: 01.442.891.4-054.000)
+- Uraian Transaksi       : Bahan Baku Parasetamol Grade BP/USP (4.000 Kg @ Rp55.000)
+                           DPP: Rp220.000.000, PPN 11%: Rp22.000.000.
+                           Total Nilai Faktur: Rp242.000.000.
+- Syarat Pengiriman      : FOB Destination (Gudang Pembeli di Cikarang)
+- Temuan Audit Lapangan  : Barang telah diterima secara sah di gudang dan ditandatangani
+                           oleh Kepala Gudang MFN pada 29 Desember 2023. Namun bagian
+                           akuntansi baru membukukan dan menyetujui voucher pada 3 Januari 2024,
+                           serta melunasi via EFT-240104 pada 4 Januari 2024.
+- Simpulan & Dampak      : Terjadi kegagalan pisah batas pembelian (cutoff failure), yang
+                           menyebabkan Utang Usaha dan Persediaan Bahan Baku disajikan
+                           terlalu rendah (understatement) sebesar Rp242.000.000 per 31 Des 2023.
+- Rekomendasi Jurnal     : AJE-01.
+
+ZONA 2: LABORATORIUM KONTROL KUALITAS (QC TESTING LAB)
+- Dokumen Sumber Terkait : BAP-2023-1227 (Berita Acara Pengujian & Serah Terima)
+- Pemasok / Vendor       : CV Sentosa Abadi Tech (Bandung)
+- Uraian Transaksi       : Pengadaan 1 Unit Mesin Pendingin Reagen Laboratorium Otomatis
+                           (Ultra-Low Freezer) senilai Rp185.000.000 (termasuk instalasi & kalibrasi).
+- Syarat Pengiriman      : FOB Shipping Point (Pabrik Vendor Bandung)
+- Temuan Audit Lapangan  : Pengujian fungsi dan serah terima teknis selesai pada 27 Desember 2023.
+                           Berdasarkan syarat FOB Shipping Point, hak milik dan risiko telah beralih
+                           ke MFN per 27 Desember 2023. Entitas menunda pencatatan hingga pelunasan
+                           via EFT-240108 pada 8 Januari 2024 dengan dalih menunggu invoice fisik.
+- Simpulan & Dampak      : Aset Tetap Mesin Laboratorium dan Utang Usaha belum diakui sebesar
+                           Rp185.000.000 per 31 Desember 2023.
+- Rekomendasi Jurnal     : AJE-02.
+
+ZONA 3: RUANG SENTRAL UTILITAS PABRIK (CHILLER PLANT ROOM)
+- Dokumen Sumber Terkait : Voucher V-23-0940 & Faktur Pajak Kontraktor No. 010.002-23.88291044
+- Rekanan / Kontraktor   : PT Teknindo Presisi Solusitama
+- Uraian Transaksi       : Pekerjaan penggantian menyeluruh unit kompresor pendingin sentral,
+                           instalasi modul inverter hemat energi senilai Rp210.000.000 (Desember 2023).
+- Perlakuan Klien        : Dicatat mendebit Beban Pemeliharaan & Perbaikan Pabrik (Akun 5204) dan
+                           mengkredit Kas.
+- Evaluasi PSAK 16 / SAK : Modernisasi ini meningkatkan kapasitas pendinginan 40% dan memperpanjang
+                           umur manfaat kompresor selama 5 tahun ke depan. Sesuai PSAK 16, pengeluaran
+                           ini memenuhi syarat Belanja Modal (Capital Expenditure / CapEx) dan dilarang
+                           langsung dibebankan ke beban operasional periode berjalan.
+- Simpulan & Dampak      : Beban operasional dicatat terlalu tinggi (overstated) sebesar Rp210.000.000
+                           dan Aset Tetap dicatat terlalu rendah (understated) sebesar Rp210.000.000.
+- Rekomendasi Jurnal     : AJE-05.
+
+ZONA 4: KANTOR KASIR & PERBENDAHARAAN (TREASURY OFFICE)
+- Dokumen Sumber Terkait : Cek Fisik Bank Mandiri No. CK-88219 & Lembar Konfirmasi Piutang/Utang
+- Rekanan / Vendor       : PT Biofarmaka Nasional
+- Uraian Transaksi 1     : Saldo konfirmasi per vendor menunjukkan perbedaan material:
+                           Saldo per catatan MFN: Rp410.000.000 vs Balasan Vendor: Rp630.000.000
+                           (Selisih Rp220.000.000).
+- Analisis Selisih A     : Pengiriman bahan baku kapsul gelatin Faktur BF-992 tgl 28 Des 2023
+                           senilai Rp120.000.000 dengan syarat FOB Origin (Shipping Point). Barang
+                           tiba 4 Jan 2024. MFN belum mencatat utang maupun persediaan in-transit.
+                           -> Diselesaikan via AJE-03.
+- Analisis Selisih B     : Kasir MFN telah menjurnal pelunasan utang pada 30 Desember 2023 dengan
+                           mengkredit Kas dan mendebit Utang Usaha senilai Rp100.000.000 (Cek CK-88219).
+                           Pemeriksaan fisik brankas membuktikan cek fisik masih ditahan di laci kasir
+                           dan baru diserahkan kepada kurir vendor pada 5 Januari 2024.
+- Evaluasi Audit         : Tindakan ini merupakan bentuk rekayasa saldo akhir tahun (window dressing)
+                           untuk menurunkan liabilitas lancar.
+- Rekomendasi Jurnal     : AJE-04.
+
+ZONA 5: STASIUN KERJA AUDITOR (3-WAY MATCHING STATION)
+- Dokumen Sumber Terkait : Voucher V-23-1190 & KKP WP-F-18
+- Rekanan / Vendor       : CV Berkah Medika Mandiri
+- Uraian Transaksi       : Pembayaran pengadaan masker bedah senilai Rp320.000.000 yang dilunasi
+                           melalui EFT-240115 pada 15 Januari 2024 berdasarkan memo direksi 18 Nov 2023.
+- Evaluasi Pengendalian  : Tidak ditemukan Purchase Order (PO) resmi maupun Laporan Penerimaan
+                           Barang (LPB) dari bagian gudang. Tidak terdapat bukti verifikasi 3 pihak.
+- Evaluasi Risiko        : Tergolong Defisiensi Pengendalian Signifikan (Significant Deficiency)
+                           dengan indikasi risiko kecurangan (Fraud Risk) dan potensi transaksi fiktif.
+- Tindakan Auditor       : Pengujian substantif diperluas 100%, konfirmasi khusus pihak berelasi,
+                           serta dimasukkan ke dalam Catatan Manajemen (Management Letter).
+
+--------------------------------------------------------------------------------
+III. REKAPITULASI USULAN JURNAL PENYESUAIAN AUDIT (AJE-01 s.d. AJE-05)
+--------------------------------------------------------------------------------
+
+[AJE-01] Pisah Batas Pembelian Bahan Baku (LPB No. 8941 tgl 29 Des 2023)
+  (Dr.) Akun 1151 - Persediaan Bahan Baku (Parasetamol)     Rp242.000.000
+        (Cr.) Akun 2101 - Utang Usaha (PT Kimia Prima Farma)                Rp242.000.000
+
+[AJE-02] Pengakuan Perolehan Mesin Laboratorium FOB Origin (BAP tgl 27 Des 2023)
+  (Dr.) Akun 1201 - Aset Tetap (Mesin Laboratorium)         Rp185.000.000
+        (Cr.) Akun 2101 - Utang Usaha (CV Sentosa Abadi Tech)               Rp185.000.000
+
+[AJE-03] Pengakuan Persediaan Dalam Perjalanan FOB Origin (Faktur BF-992)
+  (Dr.) Akun 1152 - Persediaan Dalam Perjalanan (In-Transit) Rp120.000.000
+        (Cr.) Akun 2101 - Utang Usaha (PT Biofarmaka Nasional)              Rp120.000.000
+
+[AJE-04] Pemulihan Saldo Kas dan Utang atas Cek Tertahan di Kasir (CK-88219)
+  (Dr.) Akun 1101 - Kas dan Setara Kas (Bank)               Rp100.000.000
+        (Cr.) Akun 2101 - Utang Usaha (PT Biofarmaka Nasional)              Rp100.000.000
+
+[AJE-05] Reklasifikasi Belanja Modal Overhaul Chiller Sentral (V-23-0940)
+  (Dr.) Akun 1201 - Aset Tetap (Mesin Pendingin Sentral)    Rp210.000.000
+        (Cr.) Akun 5204 - Beban Pemeliharaan & Perbaikan Pabrik             Rp210.000.000
+
+--------------------------------------------------------------------------------
+TOTAL KOREKSI DEBET  : Rp857.000.000
+TOTAL KOREKSI KREDIT : Rp857.000.000 (SEIMBANG / BALANCED)
+--------------------------------------------------------------------------------
+
+DAMPAK TERHADAP POSISI LAPORAN KEUANGAN:
+1. Dampak Penambahan Utang Usaha (AJE 01 + 02 + 03 + 04)  : + Rp647.000.000
+   - Saldo Utang Usaha Unaudited: Rp1.850.000.000
+   - Penyesuaian Audit (Kredit) : Rp  647.000.000
+   - Saldo Utang Usaha Audited  : Rp2.497.000.000
+2. Dampak Penambahan Nilai Aset Tetap (AJE 02 + 05)       : + Rp395.000.000
+3. Dampak Penambahan Persediaan (AJE 01 + 03)              : + Rp362.000.000
+4. Dampak Pemulihan Saldo Kas (AJE 04)                    : + Rp100.000.000
+5. Dampak Penurunan Beban Operasional / Laba Bersih Naik   : + Rp210.000.000 (AJE 05)
+
+KARENA TOTAL SALAH SAJI UTANG USAHA (RP647.000.000) JAUH MELEBIHI MATERIALITAS
+PELAKSANAAN (RP150.000.000), MANAJEMEN WAJIB MEMBUKUKAN SELURUH AJE TERSEBUT.
+JIKA DITOLAK, AUDITOR AKAN MEMODIFIKASI OPINI LAPORAN KEUANGAN.
+
+--------------------------------------------------------------------------------
+IV. DEFISIENSI PENGENDALIAN INTERNAL & MANAGEMENT LETTER POINTS
+--------------------------------------------------------------------------------
+1. Pengendalian Pisah Batas Penerimaan Barang:
+   - Kelemahan: Bagian akuntansi lambat menerima tembusan LPB dari gudang.
+   - Rekomendasi: Terapkan sistem ERP real-time di mana penerimaan barang oleh gudang
+     otomatis membentuk saldo akrual 'Good Received Not Invoiced' (GRNI).
+
+2. Pengendalian Cek dan Pengeluaran Kas:
+   - Kelemahan: Kasir menjurnal pengurangan utang saat cek dicetak, bukan saat diserahkan.
+   - Rekomendasi: Larang pembukuan cek sebelum diserahkan secara fisik atau dana didebet.
+
+3. Kebijakan Kapitalisasi Aset Tetap:
+   - Kelemahan: Bagian akuntansi membebankan overhaul besar langsung ke beban operasional.
+   - Rekomendasi: Buat pedoman batasan nilai kapitalisasi (misal > Rp50 juta dan menambah
+     manfaat ekonomis wajib dikapitalisasi ke Aset Tetap).
+
+4. Kepatuhan Verifikasi Tiga Pihak (3-Way Matching):
+   - Kelemahan: Pembayaran CV Berkah Medika Rp320 juta dilakukan tanpa PO dan LPB.
+   - Rekomendasi: Pasang kontrol sistemik hard-stop pada sistem pembayaran sehingga faktur
+     tidak dapat diproses tanpa PO sah dan LPB fisik terverifikasi.
+
+--------------------------------------------------------------------------------
+V. RINGKASAN ARSITEKTUR SIMULASI DIORAMA 3D TERCIPTA
+--------------------------------------------------------------------------------
+1. Profil & Desain : Educational Mechanism Profile (SKILL.md 5.7.0).
+2. Gaya Visual     : Stroked Toon / Illustrated Miniature (MeshToonMaterial, stepped
+                     shading 4 level, garis charcoal outline, bebas rotasi/orbit).
+3. Fisika & Kontrol: Cannon.js rigid body collision, deteksi kontak lantai, kontrol
+                     WASD + Lompat/Spasi untuk karakter auditor, inspeksi kedekatan zona [E].
+4. Panel Studio    : Mengadopsi Canonical V8 Right Card dengan navigasi multi-tab,
+                     penampil bukti dokumen, penelusuran jurnal AJE, dan indikator status.
+
+================================================================================
+KAP Tanudiredja, Sutanto, Fahmi, Bambang & Rekan
+Penanggung Jawab Perikatan: Manajer Audit Siklus Akuisisi MFN
+Dokumen Selesai Diproses: 18 Januari 2024 / Tahun Anggaran 2023
+================================================================================

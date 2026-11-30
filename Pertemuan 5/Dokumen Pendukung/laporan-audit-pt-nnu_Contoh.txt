@@ -1,0 +1,209 @@
+====================================================================================================
+KAP DRS. H. SOEMARNO & REKAN
+REGISTER AKUNTAN PUBLIK NO. KMK-1988/2023
+Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan | Telp: (021) 5299-1000
+====================================================================================================
+
+LAPORAN HASIL PEMERIKSAAN AUDIT LAPORAN KEUANGAN
+SIKLUS PENJUALAN DAN PENAGIHAN (SALES & COLLECTION CYCLE)
+TAHUN BUKU YANG BERAKHIR PADA 31 DESEMBER 2023
+
+ENTITAS KLIEN: PT NUSANTARA NIAGA UTAMA (PT NNU)
+BIDANG USAHA : DISTRIBUSI DAN PERDAGANGAN BESAR BARANG KONSUMSI (FMCG)
+DOKUMEN KKP  : KERTAS KERJA BAB 14 / PT-NNU-KKP-2023-REV
+
+----------------------------------------------------------------------------------------------------
+I. PROFIL PENUGASAN, RUANG LINGKUP, DAN STRATEGI AUDIT (SA 315, SA 330, SA 240)
+----------------------------------------------------------------------------------------------------
+1. Profil Entitas Klien:
+   - Nama Perusahaan   : PT Nusantara Niaga Utama
+   - Periode Audit     : 1 Januari 2023 s.d. 31 Desember 2023
+   - Standar Akuntansi : Standar Akuntansi Keuangan (PSAK / SAK) yang berlaku di Indonesia
+   - Standar Audit     : Standar Audit (SA) yang ditetapkan oleh Institut Akuntan Publik Indonesia (IAPI)
+
+2. Ruang Lingkup dan Signifikansi Risiko:
+   Audit atas laporan keuangan PT Nusantara Niaga Utama untuk tahun buku yang berakhir 31 Desember 2023
+   dilaksanakan dengan menerapkan pendekatan audit berbasis risiko (Risk-Based Audit Approach).
+   Siklus Penjualan dan Penagihan (Sales & Collection Cycle) diidentifikasi sebagai area berisiko
+   signifikan (significant risk area) dengan adanya presumsi risiko kecurangan dalam pengakuan pendapatan
+   (presumption of fraud risk in revenue recognition sesuai SA 240).
+
+3. Nilai Materialitas Awal:
+   - Pendapatan Penjualan Bruto (Unaudited) : Rp 253.800.000.000,-
+   - Saldo Piutang Usaha Bruto (Unaudited) : Rp  38.450.000.000,-
+   - Batas Materialitas Perencanaan (PM)   : Rp   1.500.000.000,-
+   - Ambang Batas Kesalahan Penyajian Trivial: Rp    75.000.000,-
+
+----------------------------------------------------------------------------------------------------
+II. RINGKASAN KOMPARATIF LAPORAN KEUANGAN (UNAUDITED VS USULAN AJP VS AUDITED)
+----------------------------------------------------------------------------------------------------
+1. LAPORAN LABA RUGI DAN PENGHASILAN KOMPREHENSIF LAIN (Dalam Rupiah):
++-----+----------------------------+------------------+------------------+------------------+------------------+
+| No. | Elemen Laporan Laba Rugi   | Unaudited 2023   | Koreksi AJP (Dr) | Koreksi AJP (Cr) | Audited 2023     |
++-----+----------------------------+------------------+------------------+------------------+------------------+
+| 401 | Pendapatan Penjualan Bruto |  253.800.000.000 |    3.800.000.000 |                0 |  250.000.000.000 |
+| 402 | Retur & Diskon Penjualan   |   -2.800.000.000 |                0 |                0 |   -2.800.000.000 |
+|     | Penjualan Bersih           |  251.000.000.000 |    3.800.000.000 |                0 |  247.200.000.000 |
+| 501 | Beban Pokok Penjualan(HPP) | -188.250.000.000 |                0 |    2.660.000.000 | -185.590.000.000 |
+|     | Laba Bruto                 |   62.750.000.000 |    3.800.000.000 |    2.660.000.000 |   61.610.000.000 |
+| 601 | Beban Pemasaran            |  -14.500.000.000 |                0 |                0 |  -14.500.000.000 |
+| 602 | Beban Umum & Administrasi  |  -12.200.000.000 |                0 |                0 |  -12.200.000.000 |
+| 603 | Beban Kerugian Piutang     |     -850.000.000 |      240.000.000 |                0 |   -1.090.000.000 |
+|     | Laba Usaha (EBIT)          |   35.200.000.000 |    4.040.000.000 |    2.660.000.000 |   33.820.000.000 |
+| 701 | Beban Bunga & Keuangan     |   -1.800.000.000 |                0 |                0 |   -1.800.000.000 |
+|     | Laba Sebelum Pajak         |   33.400.000.000 |    4.040.000.000 |    2.660.000.000 |   32.020.000.000 |
+| 801 | Beban Pajak Penghasilan    |   -7.348.000.000 |                0 |      303.600.000 |   -7.044.400.000 |
+|     | Laba Bersih Tahun Berjalan |   26.052.000.000 |                - |                - |   24.975.600.000 |
++-----+----------------------------+------------------+------------------+------------------+------------------+
+
+2. LAPORAN POSISI KEUANGAN (NERACA TERPILIH) PER 31 DESEMBER 2023:
++-----+----------------------------+------------------+------------------+------------------+------------------+
+| No. | Akun Posisi Keuangan       | Unaudited 2023   | Koreksi AJP (Dr) | Koreksi AJP (Cr) | Audited 2023     |
++-----+----------------------------+------------------+------------------+------------------+------------------+
+| 101 | Kas dan Bank               |   14.500.000.000 |                0 |                0 |   14.500.000.000 |
+| 102 | Piutang Usaha Bruto        |   38.450.000.000 |                0 |    3.800.000.000 |   34.650.000.000 |
+| 103 | Cadangan Kerugian Piutang  |   -1.150.000.000 |                0 |      240.000.000 |   -1.390.000.000 |
+| 104 | Persediaan Barang Dagang   |   42.300.000.000 |    2.660.000.000 |                0 |   44.960.000.000 |
+| 105 | Pajak Dibayar di Muka      |    3.200.000.000 |      303.600.000 |                0 |    3.503.600.000 |
+| 151 | Aset Tetap (Netto)         |   65.800.000.000 |                0 |                0 |   65.800.000.000 |
+|     | TOTAL ASET                 |  163.100.000.000 |                - |                - |  162.023.600.000 |
++-----+----------------------------+------------------+------------------+------------------+------------------+
+| 201 | Utang Usaha                |   24.800.000.000 |                0 |                0 |   24.800.000.000 |
+| 202 | Beban Akrual & Utang Pajak |    4.150.000.000 |                0 |                0 |    4.150.000.000 |
+| 251 | Utang Bank Jangka Panjang  |   32.000.000.000 |                0 |                0 |   32.000.000.000 |
+| 301 | Modal Saham                |   50.000.000.000 |                0 |                0 |   50.000.000.000 |
+| 302 | Saldo Laba Ditahan         |   52.150.000.000 |    1.076.400.000 |                0 |   51.073.600.000 |
+|     | TOTAL LIABILITAS & EKUITAS |  163.100.000.000 |                - |                - |  162.023.600.000 |
++-----+----------------------------+------------------+------------------+------------------+------------------+
+
+----------------------------------------------------------------------------------------------------
+III. RINCIAN TEMUAN AUDIT SUBSTANTIF & PENGENDALIAN INTERNAL (COSO & SA 315)
+----------------------------------------------------------------------------------------------------
+
+1. TEMUAN 1: PENGAKUAN PENDAPATAN PREMATUR / SALAH SAJI PISAH BATAS (SALES CUT-OFF)
+   - Nilai Temuan      : Rp 3.800.000.000,- (Tiga Miliar Delapan Ratus Juta Rupiah)
+   - Asersi Dilanggar  : Keterjadian (Occurrence), Pisah Batas (Cutoff/Timing), dan Keberadaan (Existence)
+   - Deskripsi Kasus   :
+     Berdasarkan pengujian pisah batas atas transaksi penjualan 5 hari sebelum dan sesudah 31 Desember 2023,
+     ditemukan pencatatan faktur komersial pada akhir tahun 2023, namun barang fisik belum dikirimkan
+     dan Surat Jalan (Bill of Lading) baru terbit pada bulan Januari 2024:
+     a. Faktur INV-23-9842 (PT Mega Distribusi):
+        - Tanggal Faktur : 30 Desember 2023 | Nilai DPP: Rp 1.200.000.000,-
+        - Surat Jalan    : BL-24-0001 tertanggal 3 Januari 2024 (Truk B 9421 UXT)
+        - Konfirmasi     : PT Mega Distribusi mengonfirmasi selisih saldo per 31/12/2023 sebesar Rp 1,2 M
+                           karena barang baru diterima pada 3 Januari 2024.
+     b. Faktur INV-23-9843 (PT Serba Ada):
+        - Tanggal Faktur : 31 Desember 2023 | Nilai DPP: Rp 850.000.000,-
+        - Surat Jalan    : BL-24-0002 tertanggal 4 Januari 2024.
+     c. Faktur INV-23-9844 (PT Niaga Makmur):
+        - Tanggal Faktur : 31 Desember 2023 | Nilai DPP: Rp 1.750.000.000,-
+        - Surat Jalan    : BL-24-0003 tertanggal 5 Januari 2024.
+   - Dampak Akuntansi  :
+     Penjualan dan Piutang Usaha per 31 Desember 2023 overstated sebesar Rp 3.800.000.000,-.
+     Karena barang masih ada di gudang saat Stock Opname 31 Desember 2023, HPP tercatat terlalu tinggi
+     dan Persediaan Barang Dagang tercatat terlalu rendah sebesar Rp 2.660.000.000,- (rasio HPP 70%).
+
+2. TEMUAN 2: PENYALAHGUNAAN WEWENANG DAN OVERRIDE LIMIT KREDIT (SA 240 & SA 315)
+   - Debitur Terkait   : PT Niaga Makmur (Kode Pelanggan: CUST-004)
+   - Nomor Pesanan     : SO-23-4514 | Nomor Faktur: INV-23-9844
+   - Nilai Transaksi   : Rp 1.750.000.000,-
+   - Kondisi Sistem    :
+     PT Niaga Makmur memiliki batas pagu kredit maksimal sebesar Rp 1.000.000.000,-. Pada tanggal
+     31 Desember 2023, saldo piutang berjalan telah mencapai Rp 980.000.000,- (dengan tunggakan >60 hari).
+     Pesanan baru senilai Rp 1,75 Miliar menyebabkan eksposur kredit melonjak menjadi Rp 2,73 Miliar,
+     sehingga modul ERP otomatis menerbitkan peringatan: "SYSTEM ALERT: CREDIT LIMIT EXCEEDED"
+     dan menolak pencetakan faktur.
+   - Fakta Pelanggaran :
+     Pada tanggal 31 Desember 2023 pukul 18:45 WIB, Manajer Penjualan (User ID: MGR_SALES_01) melakukan
+     manual override sepihak tanpa formulir persetujuan dan tanpa otorisasi dari Manajer Kredit.
+     Tindakan ini melanggar prinsip pemisahan fungsi (Segregation of Duties) antara bagian penjualan
+     dan bagian otorisasi kredit, serta mengindikasikan tekanan target bonus akhir tahun (fraud triangle).
+
+3. TEMUAN 3: KETERLAMBATAN PENYETORAN KAS & INDIKASI PRAKTIK LAPPING (SA 500)
+   - Subjek Pemeriksaan: Buku Kas Masuk (BKM) dan Rekening Koran Bank Bulan Desember 2023
+   - Rincian Hasil Pengujian Keterlambatan Setor (Proof of Cash Receipts):
+     a. BKM-23-1102 (PT Ritel Bersama / BCA-8812) : Diterima 15/12, Disetor 15/12 -> Selisih 0 Hari (Tertib)
+     b. BKM-23-1103 (PT Mega Distribusi / MDR-4421): Diterima 18/12, Disetor 19/12 -> Selisih 1 Hari (Wajar)
+     c. BKM-23-1104 (PT Surya Abadi / BNI-9910)   : Diterima 20/12, Disetor 28/12 -> Selisih 8 Hari (Anomali)
+     d. BKM-23-1105 (PT Cemerlang Mandiri / BRI-5512): Diterima 22/12, Disetor 29/12 -> Selisih 7 Hari (Anomali)
+     e. BKM-23-1106 (PT Serba Ada / MDR-7714)     : Diterima 28/12, Disetor 30/12 -> Selisih 2 Hari (Wajar)
+   - Evaluasi Risiko   :
+     Terdapat jeda waktu penundaan setoran bilyet giro selama 7-8 hari kerja pada akhir Desember.
+     Kondisi ini mengindikasikan potensi skema lapping (penundaan pencatatan penerimaan kas dari satu
+     pelanggan untuk menutupi kas bon atau defisit kas sementara).
+
+4. TEMUAN 4: NOTA KREDIT RETUR PENJUALAN TANPA LAPORAN PENERIMAAN BARANG
+   - Dokumen Retur     : Credit Memo No. CM-23-088 tertanggal 29 Desember 2023
+   - Pelanggan Terkait : PT Cemerlang Mandiri (CUST-006)
+   - Nilai Pengurangan : Rp 450.000.000,- (Faktur Asal: INV-23-9712 bulan Oktober 2023)
+   - Evaluasi Bukti    :
+     Dokumen retur hanya ditandatangani oleh staf penjualan. Berdasarkan verifikasi fisik ke gudang Cakung,
+     Laporan Penerimaan Barang Gudang (LPBG / Receiving Report) berstatus TIDAK DITEMUKAN / NIHIL.
+     Tidak ada barang rusak yang masuk kembali ke area karantina gudang. Dicurigai penerbitan nota kredit
+     fiktif untuk mengurangi saldo piutang macet pelanggan lama secara tidak sah.
+
+5. EVALUASI CADANGAN KERUGIAN PIUTANG BERDASARKAN ANALISIS UMUR (AGING SCHEDULE)
+   - Saldo Piutang Per Kategori Usia Piutang per 31 Desember 2023:
+     * 0 - 30 Hari   : Rp 28.300.000.000,- (Tarif CKP  1,0%) -> Cadangan: Rp 283.000.000,-
+     * 31 - 60 Hari  : Rp  8.550.000.000,- (Tarif CKP  5,0%) -> Cadangan: Rp 427.500.000,-
+     * 61 - 90 Hari  : Rp  2.400.000.000,- (Tarif CKP 15,0%) -> Cadangan: Rp 360.000.000,-
+     * > 90 Hari     : Rp  1.200.000.000,- (Tarif CKP 50,0%) -> Cadangan: Rp 600.000.000,-
+     * TOTAL KEBUTUHAN CADANGAN SESUAI AGING SCHEDULE          : Rp 1.670.500.000,-
+   - Saldo Cadangan yang telah dibentuk klien (Unaudited)      : Rp 1.150.000.000,-
+   - Kekurangan Cadangan yang harus ditambah (AJP #03)         : Rp   240.000.000,-
+     (Disesuaikan dengan memperhitungkan dampak eliminasi piutang pisah batas).
+
+----------------------------------------------------------------------------------------------------
+IV. DAFTAR AYAT JURNAL PENYESUAIAN AUDIT (ADJUSTING JOURNAL ENTRIES - AJP)
+----------------------------------------------------------------------------------------------------
+Untuk memperbaiki salah saji material di atas, auditor mengusulkan ayat jurnal penyesuaian wajib:
+
+1. AJP #01 - Eliminasi Penjualan Prematur Belum Dikirim (Asersi: Occurrence & Cutoff)
+   Ref KKP: PL-1 / B-1
+   (Dr.) 401 Pendapatan Penjualan Kredit ........... Rp 3.800.000.000,-
+         (Cr.) 102 Piutang Usaha ................................. Rp 3.800.000.000,-
+   (Keterangan: Mengeliminasi pengakuan pendapatan atas 3 faktur akhir tahun INV-23-9842,
+    INV-23-9843, dan INV-23-9844 yang pengiriman fisiknya baru terlaksana pada Januari 2024).
+
+2. AJP #02 - Pemulihan Fisik Persediaan Barang Dagang (Asersi: Completeness & Valuation)
+   Ref KKP: C-1 / PL-3
+   (Dr.) 104 Persediaan Barang Dagang .............. Rp 2.660.000.000,-
+         (Cr.) 501 Beban Pokok Penjualan (HPP) .................... Rp 2.660.000.000,-
+   (Keterangan: Memulihkan nilai persediaan barang dagang yang masih tersimpan di gudang per 31/12/2023
+    dengan estimasi HPP sebesar 70% dari nilai penjualan kotor Rp 3,8 Miliar).
+
+3. AJP #03 - Penyesuaian Beban dan Cadangan Kerugian Piutang (Asersi: Realizable Value)
+   Ref KKP: PL-6 / B-2
+   (Dr.) 603 Beban Kerugian Piutang (Bad Debt) ..... Rp   240.000.000,-
+         (Cr.) 103 Cadangan Kerugian Piutang (CKP) ................ Rp   240.000.000,-
+   (Keterangan: Menambah alokasi cadangan piutang tak tertagih agar saldo CKP mencapai Rp 1,39 Miliar
+    sesuai perhitungan Aging Schedule dan mitigasi risiko debitur CUST-004).
+
+----------------------------------------------------------------------------------------------------
+V. KESIMPULAN AUDITOR DAN REKOMENDASI PENGENDALIAN INTERNAL (MANAGEMENT LETTER)
+----------------------------------------------------------------------------------------------------
+1. Rekomendasi Modul ERP & Kebijakan Kredit:
+   - Cabut hak akses override pagu kredit dari modul Manajer Penjualan (MGR_SALES_01).
+   - Otorisasi override limit kredit hanya boleh diputuskan melalui persetujuan berjenjang
+     (Komite Kredit / Manajer Keuangan) secara terdokumentasi dan terkunci dalam sistem.
+
+2. Rekomendasi Pisah Batas dan Logistik:
+   - Pengakuan faktur penjualan harus terkunci secara otomatis berbasis konfirmasi elektronik
+     nomor Surat Jalan riil dari sistem timbang dermaga gudang (Three-Way Match otomatis).
+   - Penjualan tidak boleh dibukukan sebelum Surat Jalan diterbitkan dan dicap oleh supir/ekspedisi.
+
+3. Rekomendasi Kasir dan Penerimaan Kas:
+   - Terapkan kebijakan penyetoran bilyet giro dan cek maksimal 1x24 jam sejak diterima dari debitur.
+   - Lakukan rotasi kerja kasir dan rekonsiliasi kas mendadak (surprise cash count) secara berkala.
+
+4. Rekomendasi Retur Penjualan:
+   - Larang penerbitan Nota Kredit tanpa dilampiri Laporan Penerimaan Barang Gudang (LPBG)
+     asli yang telah diverifikasi fisik oleh Kepala Bagian Gudang.
+
+----------------------------------------------------------------------------------------------------
+DISAHKAN OLEH TIM AUDIT:
+KAP DRS. H. SOEMARNO & REKAN
+
+Auditor Senior In-Charge              : Ahmad Fadillah, SE, Ak., CA       (Tgl: 22 Januari 2024)
+Auditor Partner Penanggung Jawab      : Prof. Dr. H. Soemarno, Ak., CPA, CA (Tgl: 26 Januari 2024)
+====================================================================================================
